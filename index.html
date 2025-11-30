@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zombie Plague (UltimateX®) #1</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Нова цветова палитра: Червени акценти, Тъмносин фон */
+    --bg: #01020a; /* Много тъмно синьо/черно */
+    --accent: #ff3333; /* Primary Red/Crimson */
+    --accent-dark: #cc0000;
+    --vip: #ff0000; /* VIP Red */
+    --thunder-blue: #00f2ff; /* Electric Blue за Светкавици */
+    --muted: #8899a6;
+    --text: #e0faff;
+    --glass: rgba(5, 10, 20, 0.85); /* По-тъмен стъклен ефект */
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Montserrat, system-ui, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* --- THUNDER BACKGROUND СТИЛ --- */
+  .electric-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 50%, #00001a 0%, #000000 100%);
+    overflow: hidden;
+  }
+
+  .electric-bg::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: 
+      repeating-linear-gradient(transparent 0, transparent 49%, rgba(0, 180, 255, 0.05) 50%, transparent 51%, transparent 100%),
+      repeating-linear-gradient(90deg, transparent 0, transparent 49%, rgba(0, 180, 255, 0.05) 50%, transparent 51%, transparent 100%);
+    background-size: 150px 150px;
+    transform: perspective(600px) rotateX(55deg) translateY(-20%);
+    animation: gridMove 15s linear infinite;
+    opacity: 0.3;
+  }
+
+  .electric-bg::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.5) 0%, transparent 5%),
+        radial-gradient(circle at 80% 90%, rgba(0, 180, 255, 0.4) 0%, transparent 8%),
+        linear-gradient(135deg, rgba(0, 242, 255, 0) 45%, rgba(0, 242, 255, 0.3) 50%, rgba(0, 242, 255, 0) 55%);
+    background-size: 400% 400%;
+    animation: realThunder 6s ease-out infinite;
+    mix-blend-mode: screen;
+    opacity: 0;
+  }
+
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 150px; }
+  }
+
+  @keyframes realThunder {
+    0%, 95% { opacity: 0; background-position: 0% 50%; }
+    96% { opacity: 0.9; background-position: 20% 50%; } 
+    97% { opacity: 0.1; }
+    98% { opacity: 0.6; background-position: 80% 50%; } 
+    100% { opacity: 0; }
+  }
+
+  /* --- КОНТЕЙНЕР --- */
+  .container {
+    position: relative;
+    z-index: 5;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 16px;
+    background: var(--glass);
+    box-shadow: 
+      0 0 30px rgba(0, 242, 255, 0.05),
+      0 0 0 1px rgba(0, 242, 255, 0.1) inset;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 242, 255, 0.1);
+  }
+
+  /* Header */
+  header.top { text-align: center; margin-bottom: 25px; position: relative; }
+
+  .title h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, var(--thunder-blue), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+  }
+
+  .title p { 
+    margin: 8px 0 0; 
+    color: var(--muted); 
+    font-size: 15px; 
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* Червени акценти */
+  .rule-highlight { 
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+  }
+
+  /* Buttons - Общ стил за CONNECT и DISCORD и ONLINE STORE */
+  .top-actions { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+  
+  .btn {
+    background: rgba(255, 0, 0, 0.1);
+    color: var(--accent);
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    font-size: 14px;
+    box-shadow: 0 0 10px rgba(255, 51, 51, 0.1);
+  }
+  .btn:hover { 
+    background: var(--accent); 
+    color: #000; 
+    box-shadow: 0 0 25px rgba(255, 51, 51, 0.6); 
+  }
+
+  /* VIP бутон в червен градиент (за BUY VIP NOW в банера) */
+  .btn.vip {
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+    color: #fff;
+    border: none;
+  }
+  .btn.vip:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 30px rgba(255, 51, 51, 0.5);
+  }
+
+  /* VIP Banner */
+  .vip-banner {
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(204, 0, 0, 0.1));
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid rgba(255, 51, 51, 0.2);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* VIP tag в червено */
+  .vip-tag { 
+    font-weight: 800; 
+    color: var(--vip); 
+    font-size: 24px; 
+    letter-spacing: 1px; 
+    text-shadow: 0 0 15px var(--vip); 
+  }
+  .vip-cta { margin-left: auto; z-index: 2; }
+
+
+  /* Accordion */
+  .accordion { margin-top: 20px; }
+  .acc-item { margin-bottom: 15px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0,0,0,0.3); }
+  
+  .acc-head {
+    display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent);
+    cursor: pointer; transition: 0.3s;
+  }
+  .acc-head:hover { background: rgba(255, 51, 51, 0.05); }
+  .acc-head h3 { margin: 0; font-size: 18px; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; }
+  
+  /* Tag в червено */
+  .acc-head .tag { 
+    margin-left: auto; padding: 4px 8px; border-radius: 4px; 
+    background: rgba(255, 0, 0, 0.1); 
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    font-weight: 700; color: var(--accent); font-size: 11px; text-transform: uppercase; 
+  }
+  
+  .acc-body {
+    display: none; padding: 20px;
+    background: rgba(0, 5, 10, 0.6);
+    color: #cfd8dc; line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .acc-body ul { padding-left: 20px; margin: 10px 0; }
+  .acc-body li { margin-bottom: 6px; }
+
+  /* Footer */
+  .footer {
+    display: flex; flex-direction: column; align-items: center; gap: 15px;
+    margin-top: 40px; border-top: 1px dashed rgba(255, 51, 51, 0.2); padding-top: 20px;
+    text-align: center;
+  }
+  .chip { 
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 8px 16px; border-radius: 4px; 
+    font-weight: 600; 
+    border: 1px solid rgba(0, 242, 255, 0.2); 
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .chip strong { color: var(--thunder-blue); }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .container { margin: 15px; padding: 15px; }
+    .vip-banner { flex-direction: column; text-align: center; gap: 15px; }
+    .vip-cta { margin-left: 0; width: 100%; }
+    .top-actions { flex-direction: column; }
+    .top-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+  
+  <div class="electric-bg"></div>
+
+  <main class="container">
+    
+    <section class="vip-banner">
+      <div>
+        <div class="vip-tag">About our #1 Server</div>
+        <div class="muted" style="color:var(--muted); margin-top:6px;">Exclusive skins, weapons, pets, gamemodes, knives, giveaways and more!</div>
+      </div>
+      <div class="vip-cta">
+         <a class="btn vip" href="http://ultimatex.mystrikingly.com/" target="_blank" rel="noopener noreferrer">BUY VIP NOW</a>
+      </div>
+    </section>
+
+    <header class="top">
+      <div class="title">
+        <h1>Zombie Plague (UltimateX®) #1</h1>
+        <p>Server IP: <span class="rule-highlight">5.39.63.207:9578</span></p>
+      </div>
+
+      <div class="top-actions">
+        <a class="btn" href="steam://connect/5.39.63.207:9578" title="Connect via Steam">CONNECT</a>
+        <a class="btn" href="https://discord.gg/95Pn9AYr3e" target="_blank" rel="noopener noreferrer" title="Open Discord">DISCORD</a>
+        <a class="btn" href="http://ultimatex.mystrikingly.com/" target="_blank" rel="noopener noreferrer" title="Open Online Store">ONLINE STORE</a>
+      </div>
+    </header>
+
+    <div class="accordion" id="rulesAccordion">
+      
+      <div class="acc-item" id="players">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <h3>Player Rules</h3>
+          <div class="tag">Read This</div>
+        </div>
+        <div class="acc-body">
+          <h4 style="color:var(--thunder-blue); margin-bottom: 5px;">⚖️ General Conducts</h4>
+          <ul>
+              <li><strong>Respect All Players & Staff:</strong> Offensive, abusive, sexual, racist, or vulgar language is <span class="rule-highlight">strictly forbidden</span>. ⚠️ Violations will result in immediate punishment.</li>
+              <li><strong>No Advertising:</strong> Advertising of any kind (servers, websites, products, etc.) is prohibited. 🚫 Offenders will be <span class="rule-highlight">permanently banned</span>.</li>
+          </ul>
+
+          <h4 style="color:var(--thunder-blue); margin-top: 15px; margin-bottom: 5px;">🧟 Zombie Rules</h4>
+          <ul>
+              <li><strong>No Camping:</strong> Do not stay in one place or hide as a zombie (Nemesis/Assassin modes). ⚠️ Camping disrupts gameplay and will lead to punishment.</li>
+              <li><strong>Zombie Responsibility:</strong> Zombies must attack after a public admin warning. ❗ Failure to do so may result in being slapped, frozen, or slayed.</li>
+              <li><strong>Last Zombie Disconnection:</strong> Disconnecting or rejoining when you are the last zombie alive is <span class="rule-highlight">not allowed</span>. ⚠️ Punishable offense.</li>
+          </ul>
+
+          <h4 style="color:var(--thunder-blue); margin-top: 15px; margin-bottom: 5px;">🧍 Human Rules</h4>
+          <ul>
+              <li><strong>No Laser Mine (LM) Destruction:</strong> Destroying other players’ Laser Mines is forbidden and punishable.</li>
+              <li><strong>Unreachable / Glitch Spots:</strong> Humans staying in unreachable or glitch spots where zombies can’t reach will be warned. 🚫 Repeated offenses = slay or kick.</li>
+              <li><strong>Hook / Grab Misuse:</strong> Hook and Grab systems are <strong>banned</strong> when Special or Normal Modes are <span class="rule-highlight">🔒 Activated</span>. ✅ They can be used <strong>only during Normal Rounds</strong>.</li>
+          </ul>
+
+          <h4 style="color:var(--thunder-blue); margin-top: 15px; margin-bottom: 5px;">💰 Mode & Ammo Buying Rules</h4>
+          <h5 style="margin: 5px 0 5px 0;">🎮 Mode Buying (Per Map)</h5>
+          <ul>
+              <li>Players may buy only <strong>one mode per map</strong> using ammo packs or points.</li>
+              <li>If you receive an auto-Human mode (Survivor, Sniper, etc.), you may buy <strong>one additional</strong> Zombie or Human mode during the same map.</li>
+              <li>If you receive an auto-Zombie mode, you may buy either one Human or one Zombie mode that map.</li>
+              <li>❌ <strong>Laser Mines are prohibited for Human modes.</strong> ⚠️ If you buy a Laser Mine before the round starts and then buy a Human mode, you will be <span class="rule-highlight">slayed and lose 450 points</span>.</li>
+          </ul>
+          <h5 style="margin: 15px 0 5px 0;">🔁 Mode Cooldown Rules</h5>
+          <ul>
+              <li>Wait <strong>3 normal rounds</strong> after buying any mode (team or single-player). ✅ You can buy again on the 4th round.</li>
+              <li>💎 After buying a <strong>point-based mode</strong>, you must wait 1 map before buying another point mode again.</li>
+              <li><strong>Point Mode Cooldown Logic:</strong>
+                  <ul>
+                      <li>🧍 Bought Human point mode → You may only buy Zombie or Ammo modes next map.</li>
+                      <li>🧟 Bought Zombie point mode → You may buy Human, Zombie, or Ammo modes next map.</li>
+                  </ul>
+              </li>
+              <li><strong>Alternate Buying:</strong>
+                  <ul>
+                      <li>🔒 Map 1: Bought Human → ❌ Cannot buy a Zombie mode in the same map.</li>
+                      <li>✅ Map 2: No Human → May buy a Zombie mode.</li>
+                      <li>✅ Map 3: Human mode is allowed again.</li>
+                  </ul>
+              </li>
+          </ul>
+          <h5 style="margin: 15px 0 5px 0;">💥 Ammo Buying & Freedom</h5>
+          <ul>
+              <li>Players can only buy Ammo Packs starting from <span class="rule-highlight">Round 3</span>. ⚠️ Buying earlier may lead to removal by Admins.</li>
+              <li><strong>Human Mode Freedom:</strong> When playing Human modes (Survivor, Sniper, Terminator, Samurai), you are <strong>not required to hide</strong>. ✅ You are free to play however you wish.</li>
+          </ul>
+          
+          <h4 style="color:var(--thunder-blue); margin-top: 15px; margin-bottom: 5px;">💬 Communication & Consequences</h4>
+          <ul>
+              <li><strong>No Spamming Requests:</strong> Do not repeatedly ask for ammo, points, or modes. ✅ You may ask once or twice politely — no more.</li>
+          </ul>
+          
+          <p style="color:var(--accent); margin-top: 15px;"><strong>⚔️ VIOLATION CONSEQUENCES:</strong></p>
+          <ul>
+              <li>⚠️ Verbal Warning</li>
+              <li>⚡ Slap / Freeze / Slay</li>
+              <li>⏱️ Kick / Temporary Ban</li>
+              <li>🚫 <span class="rule-highlight">Permanent Ban</span> (for severe or repeated offenses)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item" id="admin">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <h3>Admin Rules</h3>
+          <div class="tag">Admins Only</div>
+        </div>
+        <div class="acc-body">
+          <h4 style="color:var(--thunder-blue); margin-bottom: 5px;">Admin Conduct & Restrictions</h4>
+          <ul>
+              <li><strong>STRICTLY FORBIDDEN:</strong> Admin Abuse of any kind. Kick/ban/mute/gag/slay/slap/freeze players without reason will make manager come and temporary<span class="rule-highlight"> Ban you!</span>.</li>
+              <li><strong>Command Cooldown:</strong> Commands are not allowed during the first 3 rounds of a map.</li>
+              <li><strong>Gifting Restriction:</strong> Do not give more than 1000 packs/points/crystals to Gold Members (if he dont buy it)</li>
+               <li><strong>Gifting Restriction:</strong> Do not give more than 2000 packs/points/crystals to Normal Players (if he dont buy it)</li>
+              <li><strong>Admin Assistance:</strong> Admins must provide fast, fair, and helpful support when players request it.</li>
+          </ul>
+          
+          <h4 style="color:var(--thunder-blue); margin-top: 15px; margin-bottom: 5px;">Reporting Misconduct</h4>
+          <ul>
+              <li>If you believe you’ve been falsely accused or mistreated by an admin, report it to a 🧑‍💼 Owner or 👑 Founder.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item" id="vip">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <h3>VIP Features</h3>
+          <div class="tag">Vips Only</div>
+        </div>
+        <div class="acc-body">
+          <p>Wh:</p>
+          <ul>
+            <li>Special Knife: <span class="rule-highlight">O-Galaxy Warhammer</span> (Shockwave Ability)</li>
+            <li>Access to <span class="rule-highlight">VIP Menu</span> with exclusive weapons and gamemodes.</li>
+            <li><span class="rule-highlight">VIP Prefix</span> in the chat.</li>
+             <li><span class="rule-highlight">VIP Tag</span> in the tab option./li>
+ 
+           <li><span class="rule-highlight">And More!</span>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="footer" id="contact">
+      <div class="contact-list">
+         <div class="chip">Discord: <strong>qnkoww01</strong></div>
+         <div class="chip">IP: <strong>5.39.63.207:9578</strong></div>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:10px; font-weight:bold;">
+        UltimateX Community® 2026
+      </div>
+    </footer>
+
+  </main>
+
+<script>
+  function toggleAcc(el){
+    const body = el.nextElementSibling;
+    const open = body.style.display === 'block';
+    document.querySelectorAll('.acc-body').forEach(b => b.style.display='none');
+    if(!open) body.style.display='block';
+  }
+</script>
+</body>
+</html>
